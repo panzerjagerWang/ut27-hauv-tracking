@@ -1,0 +1,97 @@
+[
+ [
+  "Vision height",
+  "83 of 100 in air",
+  "Works"
+ ],
+ [
+  "PX4 satellite height",
+  "29 in air, 38 flights above 4 m",
+  "Fails"
+ ],
+ [
+  "Inertial height",
+  "8 in air",
+  "Fails"
+ ],
+ [
+  "Ideal rangefinder",
+  "82 in air, 95 with plane ranging",
+  "Upper bound, not fitted"
+ ],
+ [
+  "Stereo, 25 mm baseline",
+  "23 in air",
+  "Fails"
+ ],
+ [
+  "Mono size",
+  "77 in air",
+  "Works"
+ ],
+ [
+  "Fused stereo and size",
+  "83 in air",
+  "Works"
+ ],
+ [
+  "Plane range",
+  "71 in air, 95 with the rangefinder",
+  "Needs an exact height"
+ ],
+ [
+  "Coordinates",
+  "83 in air",
+  "Works"
+ ],
+ [
+  "DCE",
+  "70 in air",
+  "Worse"
+ ],
+ [
+  "Action Contrast",
+  "86 in air",
+  "No clear gain"
+ ],
+ [
+  "Keyword match for the operator sentence",
+  "40 in air",
+  "Fails"
+ ],
+ [
+  "Language model, 1.7 billion parameters",
+  "67 in air as goal, 66 direct",
+  "Too small"
+ ],
+ [
+  "Language model, 4 billion, direct answer",
+  "87 in air, 122 of 150 text cases",
+  "Unsafe answers"
+ ],
+ [
+  "Language model, 4 billion, goal with rules",
+  "87 in air, 150 of 150 text cases",
+  "Works"
+ ],
+ [
+  "Setpoint gate",
+  "163 against 179 of 200 without it",
+  "Costs successes, kept for safety"
+ ],
+ [
+  "Visual-inertial odometry",
+  "0.47 m/s error in air, PX4 0.10 m/s",
+  "Fails"
+ ],
+ [
+  "PX4 velocity under water",
+  "20 full missions",
+  "Fails"
+ ],
+ [
+  "Command-driven velocity under water",
+  "58 full missions",
+  "Works"
+ ]
+]

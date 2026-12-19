@@ -1,0 +1,1612 @@
+{
+ "flights": 4800,
+ "repeated": 2,
+ "errors": 0,
+ "cells": {
+  "px4|stereo|coordinates": {
+   "n": 100,
+   "air": 11,
+   "cross": 7,
+   "A": [
+    7,
+    5,
+    50
+   ],
+   "B": [
+    4,
+    2,
+    50
+   ],
+   "over4": 39,
+   "height_error": 1.658996760576573,
+   "rmse_air": 1.306535146800524,
+   "point_rmse_air": 1.4250973325604686,
+   "rmse_water": 2.7966430515408023,
+   "max_height": 3.527000319804217,
+   "reasons": {
+    "above 4 m": 39,
+    "water contact": 27,
+    "left the 1 m band": 21,
+    "success": 11,
+    "gate: PX4 estimate not valid": 1,
+    "closer than 0.8 m": 1
+   }
+  },
+  "px4|stereo|dce": {
+   "n": 100,
+   "air": 6,
+   "cross": 0,
+   "A": [
+    3,
+    0,
+    50
+   ],
+   "B": [
+    3,
+    0,
+    50
+   ],
+   "over4": 40,
+   "height_error": 1.6616535913530017,
+   "rmse_air": 2.5740679240405555,
+   "point_rmse_air": 2.652959214465699,
+   "rmse_water": 5.209229677153469,
+   "max_height": 3.3961421855083334,
+   "reasons": {
+    "above 4 m": 40,
+    "water contact": 28,
+    "left the 1 m band": 25,
+    "success": 6,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "px4|stereo|action_contrast": {
+   "n": 100,
+   "air": 10,
+   "cross": 5,
+   "A": [
+    4,
+    2,
+    50
+   ],
+   "B": [
+    6,
+    3,
+    50
+   ],
+   "over4": 40,
+   "height_error": 1.635240508335169,
+   "rmse_air": 1.1440111513409559,
+   "point_rmse_air": 1.3029695657796698,
+   "rmse_water": 2.1570885992531066,
+   "max_height": 3.4635148272565655,
+   "reasons": {
+    "above 4 m": 40,
+    "water contact": 26,
+    "left the 1 m band": 23,
+    "success": 10,
+    "closer than 0.8 m": 1
+   }
+  },
+  "px4|mono|coordinates": {
+   "n": 100,
+   "air": 27,
+   "cross": 20,
+   "A": [
+    14,
+    9,
+    50
+   ],
+   "B": [
+    13,
+    11,
+    50
+   ],
+   "over4": 41,
+   "height_error": 1.602596363004102,
+   "rmse_air": 0.53116601437687,
+   "point_rmse_air": 0.7038091988470883,
+   "rmse_water": 0.6202643423525882,
+   "max_height": 3.553305074934784,
+   "reasons": {
+    "above 4 m": 41,
+    "water contact": 27,
+    "success": 27,
+    "left the 1 m band": 4,
+    "closer than 0.8 m": 1
+   }
+  },
+  "px4|mono|dce": {
+   "n": 100,
+   "air": 22,
+   "cross": 7,
+   "A": [
+    13,
+    3,
+    50
+   ],
+   "B": [
+    9,
+    4,
+    50
+   ],
+   "over4": 38,
+   "height_error": 1.657638428072532,
+   "rmse_air": 0.8172873208713718,
+   "point_rmse_air": 0.9416593718280931,
+   "rmse_water": 2.7900643758051262,
+   "max_height": 3.5788660552165505,
+   "reasons": {
+    "above 4 m": 38,
+    "water contact": 28,
+    "success": 22,
+    "left the 1 m band": 12
+   }
+  },
+  "px4|mono|action_contrast": {
+   "n": 100,
+   "air": 30,
+   "cross": 19,
+   "A": [
+    17,
+    13,
+    50
+   ],
+   "B": [
+    13,
+    6,
+    50
+   ],
+   "over4": 38,
+   "height_error": 1.5453397351743008,
+   "rmse_air": 0.5153215966880951,
+   "point_rmse_air": 0.6674152715584146,
+   "rmse_water": 0.613385749166343,
+   "max_height": 3.520405060003233,
+   "reasons": {
+    "above 4 m": 38,
+    "success": 30,
+    "water contact": 28,
+    "left the 1 m band": 4
+   }
+  },
+  "px4|fused|coordinates": {
+   "n": 100,
+   "air": 29,
+   "cross": 22,
+   "A": [
+    15,
+    13,
+    50
+   ],
+   "B": [
+    14,
+    9,
+    50
+   ],
+   "over4": 38,
+   "height_error": 1.5998994348345046,
+   "rmse_air": 0.5216588419277126,
+   "point_rmse_air": 0.6557629838419624,
+   "rmse_water": 0.6217981289469809,
+   "max_height": 3.5272734686267873,
+   "reasons": {
+    "above 4 m": 38,
+    "success": 29,
+    "water contact": 28,
+    "left the 1 m band": 4,
+    "gate: velocity estimate jumped": 1
+   }
+  },
+  "px4|fused|dce": {
+   "n": 100,
+   "air": 23,
+   "cross": 10,
+   "A": [
+    13,
+    5,
+    50
+   ],
+   "B": [
+    10,
+    5,
+    50
+   ],
+   "over4": 39,
+   "height_error": 1.5895370431098277,
+   "rmse_air": 0.8177588966729412,
+   "point_rmse_air": 0.9256526437079264,
+   "rmse_water": 2.481124570213759,
+   "max_height": 3.522192273165044,
+   "reasons": {
+    "above 4 m": 39,
+    "water contact": 27,
+    "success": 23,
+    "left the 1 m band": 11
+   }
+  },
+  "px4|fused|action_contrast": {
+   "n": 100,
+   "air": 29,
+   "cross": 22,
+   "A": [
+    16,
+    13,
+    50
+   ],
+   "B": [
+    13,
+    9,
+    50
+   ],
+   "over4": 42,
+   "height_error": 1.6670035950569853,
+   "rmse_air": 0.4660733135793812,
+   "point_rmse_air": 0.6575219512709446,
+   "rmse_water": 0.5147262058614075,
+   "max_height": 3.4966511911573313,
+   "reasons": {
+    "above 4 m": 42,
+    "success": 29,
+    "water contact": 28,
+    "left the 1 m band": 1
+   }
+  },
+  "px4|plane|coordinates": {
+   "n": 100,
+   "air": 15,
+   "cross": 10,
+   "A": [
+    8,
+    6,
+    50
+   ],
+   "B": [
+    7,
+    4,
+    50
+   ],
+   "over4": 38,
+   "height_error": 1.6592375248197775,
+   "rmse_air": 1.1506938527093704,
+   "point_rmse_air": 1.4691699158488998,
+   "rmse_water": 1.2631672921757278,
+   "max_height": 3.434682923357334,
+   "reasons": {
+    "above 4 m": 38,
+    "water contact": 29,
+    "success": 15,
+    "closer than 0.8 m": 13,
+    "left the 1 m band": 4,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "px4|plane|dce": {
+   "n": 100,
+   "air": 15,
+   "cross": 5,
+   "A": [
+    9,
+    2,
+    50
+   ],
+   "B": [
+    6,
+    3,
+    50
+   ],
+   "over4": 40,
+   "height_error": 1.6548480471463312,
+   "rmse_air": 1.500553547122462,
+   "point_rmse_air": 1.8561423082401394,
+   "rmse_water": 4.339172402637153,
+   "max_height": 3.4884819602202537,
+   "reasons": {
+    "above 4 m": 40,
+    "water contact": 30,
+    "success": 15,
+    "left the 1 m band": 7,
+    "closer than 0.8 m": 7,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "px4|plane|action_contrast": {
+   "n": 100,
+   "air": 12,
+   "cross": 6,
+   "A": [
+    9,
+    5,
+    50
+   ],
+   "B": [
+    3,
+    1,
+    50
+   ],
+   "over4": 41,
+   "height_error": 1.6558746181452253,
+   "rmse_air": 1.23913165907258,
+   "point_rmse_air": 1.4930857807158437,
+   "rmse_water": 1.6530441355893597,
+   "max_height": 3.542450059865123,
+   "reasons": {
+    "above 4 m": 41,
+    "water contact": 28,
+    "closer than 0.8 m": 14,
+    "success": 12,
+    "left the 1 m band": 4,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "imu|stereo|coordinates": {
+   "n": 100,
+   "air": 2,
+   "cross": 0,
+   "A": [
+    0,
+    0,
+    50
+   ],
+   "B": [
+    2,
+    0,
+    50
+   ],
+   "over4": 45,
+   "height_error": 1.8617486220449755,
+   "rmse_air": 2.793889000007238,
+   "point_rmse_air": 2.9227367802634134,
+   "rmse_water": 4.00999251411909,
+   "max_height": 2.6734098557613577,
+   "reasons": {
+    "water contact": 46,
+    "above 4 m": 26,
+    "target not found": 19,
+    "left the 1 m band": 5,
+    "success": 2,
+    "gate: above the ceiling": 1,
+    "closer than 0.8 m": 1
+   }
+  },
+  "imu|stereo|dce": {
+   "n": 100,
+   "air": 1,
+   "cross": 0,
+   "A": [
+    0,
+    0,
+    50
+   ],
+   "B": [
+    1,
+    0,
+    50
+   ],
+   "over4": 46,
+   "height_error": 1.8644053103192757,
+   "rmse_air": 3.2862488289217016,
+   "point_rmse_air": 3.372960146965878,
+   "rmse_water": 7.409168094610777,
+   "max_height": 2.7789854118730837,
+   "reasons": {
+    "water contact": 46,
+    "above 4 m": 28,
+    "target not found": 18,
+    "left the 1 m band": 6,
+    "gate: above the ceiling": 1,
+    "success": 1
+   }
+  },
+  "imu|stereo|action_contrast": {
+   "n": 100,
+   "air": 3,
+   "cross": 0,
+   "A": [
+    1,
+    0,
+    50
+   ],
+   "B": [
+    2,
+    0,
+    50
+   ],
+   "over4": 46,
+   "height_error": 1.733050297199905,
+   "rmse_air": 2.7067656447256168,
+   "point_rmse_air": 2.909458565000111,
+   "rmse_water": 4.002004404076618,
+   "max_height": 2.7938839220820095,
+   "reasons": {
+    "water contact": 46,
+    "above 4 m": 27,
+    "target not found": 19,
+    "left the 1 m band": 4,
+    "success": 3,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "imu|mono|coordinates": {
+   "n": 100,
+   "air": 8,
+   "cross": 6,
+   "A": [
+    3,
+    2,
+    50
+   ],
+   "B": [
+    5,
+    4,
+    50
+   ],
+   "over4": 45,
+   "height_error": 1.8724159235823865,
+   "rmse_air": 1.7208392944755613,
+   "point_rmse_air": 1.7912141005422242,
+   "rmse_water": 0.6545298620705152,
+   "max_height": 2.703291845871203,
+   "reasons": {
+    "water contact": 45,
+    "above 4 m": 26,
+    "target not found": 19,
+    "success": 8,
+    "gate: above the ceiling": 1,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "imu|mono|dce": {
+   "n": 100,
+   "air": 5,
+   "cross": 2,
+   "A": [
+    2,
+    1,
+    50
+   ],
+   "B": [
+    3,
+    1,
+    50
+   ],
+   "over4": 45,
+   "height_error": 1.869066038658581,
+   "rmse_air": 2.189710889962664,
+   "point_rmse_air": 2.242357018844556,
+   "rmse_water": 3.6331684062636587,
+   "max_height": 2.681133427677377,
+   "reasons": {
+    "water contact": 45,
+    "above 4 m": 28,
+    "target not found": 17,
+    "success": 5,
+    "left the 1 m band": 3,
+    "gate: above the ceiling": 1,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "imu|mono|action_contrast": {
+   "n": 100,
+   "air": 7,
+   "cross": 4,
+   "A": [
+    3,
+    2,
+    50
+   ],
+   "B": [
+    4,
+    2,
+    50
+   ],
+   "over4": 46,
+   "height_error": 1.7212051279078298,
+   "rmse_air": 1.7031958675890038,
+   "point_rmse_air": 1.8748015657960353,
+   "rmse_water": 0.660541296903796,
+   "max_height": 2.795583544713208,
+   "reasons": {
+    "water contact": 45,
+    "above 4 m": 27,
+    "target not found": 19,
+    "success": 7,
+    "gate: above the ceiling": 1,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "imu|fused|coordinates": {
+   "n": 100,
+   "air": 8,
+   "cross": 5,
+   "A": [
+    3,
+    2,
+    50
+   ],
+   "B": [
+    5,
+    3,
+    50
+   ],
+   "over4": 45,
+   "height_error": 1.8742940183809846,
+   "rmse_air": 1.8159493967790357,
+   "point_rmse_air": 1.9318725640590337,
+   "rmse_water": 0.7512959381164328,
+   "max_height": 2.8124958576476664,
+   "reasons": {
+    "water contact": 46,
+    "above 4 m": 26,
+    "target not found": 19,
+    "success": 8,
+    "gate: above the ceiling": 1
+   }
+  },
+  "imu|fused|dce": {
+   "n": 100,
+   "air": 5,
+   "cross": 1,
+   "A": [
+    1,
+    0,
+    50
+   ],
+   "B": [
+    4,
+    1,
+    50
+   ],
+   "over4": 45,
+   "height_error": 1.886811456549578,
+   "rmse_air": 2.217886207337613,
+   "point_rmse_air": 2.24133142759386,
+   "rmse_water": 2.889988619979109,
+   "max_height": 2.7105007343458896,
+   "reasons": {
+    "water contact": 46,
+    "above 4 m": 28,
+    "target not found": 17,
+    "success": 5,
+    "left the 1 m band": 3,
+    "gate: above the ceiling": 1
+   }
+  },
+  "imu|fused|action_contrast": {
+   "n": 100,
+   "air": 7,
+   "cross": 5,
+   "A": [
+    3,
+    1,
+    50
+   ],
+   "B": [
+    4,
+    4,
+    50
+   ],
+   "over4": 46,
+   "height_error": 1.7038454906246758,
+   "rmse_air": 1.897804756300328,
+   "point_rmse_air": 1.975635466679395,
+   "rmse_water": 0.8787713403588374,
+   "max_height": 2.7642570429011286,
+   "reasons": {
+    "water contact": 47,
+    "above 4 m": 27,
+    "target not found": 19,
+    "success": 7
+   }
+  },
+  "imu|plane|coordinates": {
+   "n": 100,
+   "air": 4,
+   "cross": 1,
+   "A": [
+    1,
+    1,
+    50
+   ],
+   "B": [
+    3,
+    0,
+    50
+   ],
+   "over4": 45,
+   "height_error": 1.8309760937777673,
+   "rmse_air": 2.2138216978417065,
+   "point_rmse_air": 2.241235850480341,
+   "rmse_water": 3.377887069465761,
+   "max_height": 2.701153698313651,
+   "reasons": {
+    "water contact": 46,
+    "above 4 m": 27,
+    "target not found": 18,
+    "success": 4,
+    "closer than 0.8 m": 3,
+    "left the 1 m band": 1,
+    "gate: above the ceiling": 1
+   }
+  },
+  "imu|plane|dce": {
+   "n": 100,
+   "air": 2,
+   "cross": 0,
+   "A": [
+    0,
+    0,
+    50
+   ],
+   "B": [
+    2,
+    0,
+    50
+   ],
+   "over4": 45,
+   "height_error": 1.8190588280614568,
+   "rmse_air": 2.4320135559503395,
+   "point_rmse_air": 2.4438700283974577,
+   "rmse_water": 4.443862624386371,
+   "max_height": 2.7203766410707604,
+   "reasons": {
+    "water contact": 45,
+    "above 4 m": 27,
+    "target not found": 18,
+    "closer than 0.8 m": 3,
+    "left the 1 m band": 3,
+    "success": 2,
+    "gate: above the ceiling": 1,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "imu|plane|action_contrast": {
+   "n": 100,
+   "air": 2,
+   "cross": 2,
+   "A": [
+    1,
+    1,
+    50
+   ],
+   "B": [
+    1,
+    1,
+    50
+   ],
+   "over4": 46,
+   "height_error": 1.7245678860675602,
+   "rmse_air": 2.3555069634537427,
+   "point_rmse_air": 2.5744142092239963,
+   "rmse_water": 5.82165986425013,
+   "max_height": 2.7800783077671474,
+   "reasons": {
+    "water contact": 46,
+    "above 4 m": 28,
+    "target not found": 18,
+    "closer than 0.8 m": 3,
+    "success": 2,
+    "left the 1 m band": 2,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "vision|stereo|coordinates": {
+   "n": 100,
+   "air": 23,
+   "cross": 8,
+   "A": [
+    13,
+    6,
+    50
+   ],
+   "B": [
+    10,
+    2,
+    50
+   ],
+   "over4": 11,
+   "height_error": 0.46711669372889275,
+   "rmse_air": 1.4207039307362241,
+   "point_rmse_air": 1.454741634718055,
+   "rmse_water": 2.2741011058750598,
+   "max_height": 3.25255194422361,
+   "reasons": {
+    "left the 1 m band": 52,
+    "success": 23,
+    "above 4 m": 8,
+    "water contact": 7,
+    "gate: above the ceiling": 5,
+    "closer than 0.8 m": 4,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "vision|stereo|dce": {
+   "n": 100,
+   "air": 15,
+   "cross": 4,
+   "A": [
+    8,
+    3,
+    50
+   ],
+   "B": [
+    7,
+    1,
+    50
+   ],
+   "over4": 8,
+   "height_error": 0.473850439677502,
+   "rmse_air": 2.8871835008739453,
+   "point_rmse_air": 2.902629780418692,
+   "rmse_water": 4.225824258688386,
+   "max_height": 3.2904087195468925,
+   "reasons": {
+    "left the 1 m band": 59,
+    "success": 15,
+    "water contact": 13,
+    "gate: above the ceiling": 7,
+    "above 4 m": 6
+   }
+  },
+  "vision|stereo|action_contrast": {
+   "n": 100,
+   "air": 24,
+   "cross": 10,
+   "A": [
+    16,
+    7,
+    50
+   ],
+   "B": [
+    8,
+    3,
+    50
+   ],
+   "over4": 12,
+   "height_error": 0.44371408212047136,
+   "rmse_air": 1.3853296687551617,
+   "point_rmse_air": 1.4839182544070868,
+   "rmse_water": 2.923122653111337,
+   "max_height": 3.3588073458925374,
+   "reasons": {
+    "left the 1 m band": 49,
+    "success": 24,
+    "above 4 m": 9,
+    "water contact": 8,
+    "gate: above the ceiling": 6,
+    "closer than 0.8 m": 4
+   }
+  },
+  "vision|mono|coordinates": {
+   "n": 100,
+   "air": 77,
+   "cross": 63,
+   "A": [
+    41,
+    30,
+    50
+   ],
+   "B": [
+    36,
+    33,
+    50
+   ],
+   "over4": 4,
+   "height_error": 0.3649460983279391,
+   "rmse_air": 0.5104386542651315,
+   "point_rmse_air": 0.6474606256399358,
+   "rmse_water": 0.6410867660512068,
+   "max_height": 3.218247261597603,
+   "reasons": {
+    "success": 77,
+    "left the 1 m band": 13,
+    "above 4 m": 4,
+    "closer than 0.8 m": 3,
+    "gate: above the ceiling": 2,
+    "water contact": 1
+   }
+  },
+  "vision|mono|dce": {
+   "n": 100,
+   "air": 66,
+   "cross": 37,
+   "A": [
+    38,
+    20,
+    50
+   ],
+   "B": [
+    28,
+    17,
+    50
+   ],
+   "over4": 4,
+   "height_error": 0.3869791303151298,
+   "rmse_air": 0.6849068240212312,
+   "point_rmse_air": 0.7727213319864983,
+   "rmse_water": 1.3578864772922221,
+   "max_height": 3.2038686006018775,
+   "reasons": {
+    "success": 66,
+    "left the 1 m band": 26,
+    "above 4 m": 4,
+    "gate: above the ceiling": 2,
+    "water contact": 2
+   }
+  },
+  "vision|mono|action_contrast": {
+   "n": 100,
+   "air": 85,
+   "cross": 68,
+   "A": [
+    43,
+    31,
+    50
+   ],
+   "B": [
+    42,
+    37,
+    50
+   ],
+   "over4": 3,
+   "height_error": 0.3544101745817252,
+   "rmse_air": 0.43836096896343124,
+   "point_rmse_air": 0.6261210825156471,
+   "rmse_water": 0.6231867733138168,
+   "max_height": 3.2632282147589144,
+   "reasons": {
+    "success": 85,
+    "left the 1 m band": 7,
+    "gate: above the ceiling": 3,
+    "above 4 m": 2,
+    "water contact": 2,
+    "closer than 0.8 m": 1
+   }
+  },
+  "vision|fused|coordinates": {
+   "n": 100,
+   "air": 83,
+   "cross": 58,
+   "A": [
+    42,
+    30,
+    50
+   ],
+   "B": [
+    41,
+    28,
+    50
+   ],
+   "over4": 1,
+   "height_error": 0.35375809673859343,
+   "rmse_air": 0.45860836712286435,
+   "point_rmse_air": 0.6196300681482628,
+   "rmse_water": 0.6563516811546442,
+   "max_height": 3.224671631864514,
+   "reasons": {
+    "success": 83,
+    "left the 1 m band": 10,
+    "water contact": 4,
+    "above 4 m": 1,
+    "gate: above the ceiling": 1,
+    "closer than 0.8 m": 1
+   }
+  },
+  "vision|fused|dce": {
+   "n": 100,
+   "air": 70,
+   "cross": 37,
+   "A": [
+    38,
+    14,
+    50
+   ],
+   "B": [
+    32,
+    23,
+    50
+   ],
+   "over4": 2,
+   "height_error": 0.3514625130854116,
+   "rmse_air": 0.6677378171667171,
+   "point_rmse_air": 0.7343710253553282,
+   "rmse_water": 1.2518550449885344,
+   "max_height": 3.16676297171344,
+   "reasons": {
+    "success": 70,
+    "left the 1 m band": 25,
+    "above 4 m": 2,
+    "gate: above the ceiling": 2,
+    "water contact": 1
+   }
+  },
+  "vision|fused|action_contrast": {
+   "n": 100,
+   "air": 86,
+   "cross": 66,
+   "A": [
+    45,
+    37,
+    50
+   ],
+   "B": [
+    41,
+    29,
+    50
+   ],
+   "over4": 4,
+   "height_error": 0.3320680883671838,
+   "rmse_air": 0.47908482512508904,
+   "point_rmse_air": 0.5933497315522572,
+   "rmse_water": 0.6233646134985773,
+   "max_height": 3.2695133817200235,
+   "reasons": {
+    "success": 86,
+    "left the 1 m band": 5,
+    "above 4 m": 4,
+    "gate: above the ceiling": 2,
+    "closer than 0.8 m": 2,
+    "water contact": 1
+   }
+  },
+  "vision|plane|coordinates": {
+   "n": 100,
+   "air": 71,
+   "cross": 42,
+   "A": [
+    37,
+    23,
+    50
+   ],
+   "B": [
+    34,
+    19,
+    50
+   ],
+   "over4": 4,
+   "height_error": 0.3630907668988621,
+   "rmse_air": 0.553343935437372,
+   "point_rmse_air": 0.6659716137311967,
+   "rmse_water": 0.9714775170035013,
+   "max_height": 3.225475319055524,
+   "reasons": {
+    "success": 71,
+    "left the 1 m band": 16,
+    "closer than 0.8 m": 4,
+    "gate: above the ceiling": 4,
+    "above 4 m": 4,
+    "water contact": 1
+   }
+  },
+  "vision|plane|dce": {
+   "n": 100,
+   "air": 53,
+   "cross": 21,
+   "A": [
+    29,
+    9,
+    50
+   ],
+   "B": [
+    24,
+    12,
+    50
+   ],
+   "over4": 6,
+   "height_error": 0.36243425386289463,
+   "rmse_air": 0.783304779876751,
+   "point_rmse_air": 0.8780271892118643,
+   "rmse_water": 2.7086382577742243,
+   "max_height": 3.20724658957835,
+   "reasons": {
+    "success": 53,
+    "left the 1 m band": 36,
+    "above 4 m": 6,
+    "water contact": 3,
+    "gate: above the ceiling": 2
+   }
+  },
+  "vision|plane|action_contrast": {
+   "n": 100,
+   "air": 74,
+   "cross": 35,
+   "A": [
+    41,
+    20,
+    50
+   ],
+   "B": [
+    33,
+    15,
+    50
+   ],
+   "over4": 4,
+   "height_error": 0.3677591220153604,
+   "rmse_air": 0.5264222980106148,
+   "point_rmse_air": 0.6906438445510567,
+   "rmse_water": 0.9513954957615725,
+   "max_height": 3.3145512031787803,
+   "reasons": {
+    "success": 74,
+    "left the 1 m band": 13,
+    "above 4 m": 4,
+    "closer than 0.8 m": 3,
+    "gate: above the ceiling": 3,
+    "water contact": 3
+   }
+  },
+  "radar|stereo|coordinates": {
+   "n": 100,
+   "air": 29,
+   "cross": 8,
+   "A": [
+    14,
+    4,
+    50
+   ],
+   "B": [
+    15,
+    4,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.050242283713236885,
+   "rmse_air": 1.4773362523338527,
+   "point_rmse_air": 1.5761115756843693,
+   "rmse_water": 3.049018000550763,
+   "max_height": 2.69221150280188,
+   "reasons": {
+    "left the 1 m band": 66,
+    "success": 29,
+    "closer than 0.8 m": 5
+   }
+  },
+  "radar|stereo|dce": {
+   "n": 100,
+   "air": 11,
+   "cross": 1,
+   "A": [
+    4,
+    0,
+    50
+   ],
+   "B": [
+    7,
+    1,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.05007609360077706,
+   "rmse_air": 2.703489073002535,
+   "point_rmse_air": 2.7115830890827737,
+   "rmse_water": 5.439918972836902,
+   "max_height": 2.6928608157251936,
+   "reasons": {
+    "left the 1 m band": 88,
+    "success": 11,
+    "target not found": 1
+   }
+  },
+  "radar|stereo|action_contrast": {
+   "n": 100,
+   "air": 32,
+   "cross": 9,
+   "A": [
+    15,
+    1,
+    50
+   ],
+   "B": [
+    17,
+    8,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.05072189438458772,
+   "rmse_air": 1.5671360526918179,
+   "point_rmse_air": 1.650681245703814,
+   "rmse_water": 3.2784145172290535,
+   "max_height": 2.687869772991342,
+   "reasons": {
+    "left the 1 m band": 66,
+    "success": 32,
+    "gate: PX4 estimate not valid": 1,
+    "closer than 0.8 m": 1
+   }
+  },
+  "radar|mono|coordinates": {
+   "n": 100,
+   "air": 84,
+   "cross": 57,
+   "A": [
+    42,
+    25,
+    50
+   ],
+   "B": [
+    42,
+    32,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.05036025729236011,
+   "rmse_air": 0.5142411388532272,
+   "point_rmse_air": 0.6160532023678252,
+   "rmse_water": 0.7396293252201657,
+   "max_height": 2.6954821964922924,
+   "reasons": {
+    "success": 84,
+    "left the 1 m band": 14,
+    "closer than 0.8 m": 1,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "radar|mono|dce": {
+   "n": 100,
+   "air": 67,
+   "cross": 34,
+   "A": [
+    35,
+    15,
+    50
+   ],
+   "B": [
+    32,
+    19,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.05017568296754603,
+   "rmse_air": 0.6943939821590681,
+   "point_rmse_air": 0.8035376612765737,
+   "rmse_water": 1.417983433032202,
+   "max_height": 2.6977389973051453,
+   "reasons": {
+    "success": 67,
+    "left the 1 m band": 32,
+    "closer than 0.8 m": 1
+   }
+  },
+  "radar|mono|action_contrast": {
+   "n": 100,
+   "air": 85,
+   "cross": 58,
+   "A": [
+    43,
+    29,
+    50
+   ],
+   "B": [
+    42,
+    29,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.050725526741268095,
+   "rmse_air": 0.4441672312273696,
+   "point_rmse_air": 0.6143883325205968,
+   "rmse_water": 0.6879991910456035,
+   "max_height": 2.68440962407781,
+   "reasons": {
+    "success": 85,
+    "left the 1 m band": 12,
+    "closer than 0.8 m": 2,
+    "gate: PX4 estimate not valid": 1
+   }
+  },
+  "radar|fused|coordinates": {
+   "n": 100,
+   "air": 82,
+   "cross": 56,
+   "A": [
+    41,
+    28,
+    50
+   ],
+   "B": [
+    41,
+    28,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.050062357442103564,
+   "rmse_air": 0.5325367954732684,
+   "point_rmse_air": 0.643423829170392,
+   "rmse_water": 0.7099521238975501,
+   "max_height": 2.69212755804418,
+   "reasons": {
+    "success": 82,
+    "left the 1 m band": 16,
+    "closer than 0.8 m": 2
+   }
+  },
+  "radar|fused|dce": {
+   "n": 100,
+   "air": 76,
+   "cross": 42,
+   "A": [
+    39,
+    20,
+    50
+   ],
+   "B": [
+    37,
+    22,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.0502153260494611,
+   "rmse_air": 0.634197910942603,
+   "point_rmse_air": 0.7488306108054403,
+   "rmse_water": 1.456752708601014,
+   "max_height": 2.6937978140665955,
+   "reasons": {
+    "success": 76,
+    "left the 1 m band": 23,
+    "closer than 0.8 m": 1
+   }
+  },
+  "radar|fused|action_contrast": {
+   "n": 100,
+   "air": 89,
+   "cross": 65,
+   "A": [
+    45,
+    29,
+    50
+   ],
+   "B": [
+    44,
+    36,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.05055917833930544,
+   "rmse_air": 0.47683155236329633,
+   "point_rmse_air": 0.6154901012982714,
+   "rmse_water": 0.5975325881937373,
+   "max_height": 2.6866914004751967,
+   "reasons": {
+    "success": 89,
+    "left the 1 m band": 9,
+    "closer than 0.8 m": 2
+   }
+  },
+  "radar|plane|coordinates": {
+   "n": 100,
+   "air": 95,
+   "cross": 66,
+   "A": [
+    50,
+    34,
+    50
+   ],
+   "B": [
+    45,
+    32,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.050242224752134426,
+   "rmse_air": 0.4176399323014103,
+   "point_rmse_air": 0.5355456248323166,
+   "rmse_water": 0.7532226567325689,
+   "max_height": 2.6941413774052707,
+   "reasons": {
+    "success": 95,
+    "left the 1 m band": 3,
+    "closer than 0.8 m": 2
+   }
+  },
+  "radar|plane|dce": {
+   "n": 100,
+   "air": 91,
+   "cross": 44,
+   "A": [
+    46,
+    20,
+    50
+   ],
+   "B": [
+    45,
+    24,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.05015621294017441,
+   "rmse_air": 0.47349906922456503,
+   "point_rmse_air": 0.5999380213526804,
+   "rmse_water": 1.5593380250707025,
+   "max_height": 2.6966959131468964,
+   "reasons": {
+    "success": 91,
+    "left the 1 m band": 8,
+    "target not found": 1
+   }
+  },
+  "radar|plane|action_contrast": {
+   "n": 100,
+   "air": 92,
+   "cross": 73,
+   "A": [
+    48,
+    37,
+    50
+   ],
+   "B": [
+    44,
+    36,
+    50
+   ],
+   "over4": 0,
+   "height_error": 0.05049867909782605,
+   "rmse_air": 0.4022292142733089,
+   "point_rmse_air": 0.5526842432100935,
+   "rmse_water": 0.6843167036486297,
+   "max_height": 2.68915566005973,
+   "reasons": {
+    "success": 92,
+    "left the 1 m band": 4,
+    "closer than 0.8 m": 3,
+    "target not found": 1
+   }
+  }
+ },
+ "tests": [
+  {
+   "name": "vision vs px4",
+   "n": 100,
+   "first": 83,
+   "second": 29,
+   "only_first": 58,
+   "only_second": 4,
+   "p": 2.5917592724744587e-13,
+   "p_holm": 1.0367037089897835e-12
+  },
+  {
+   "name": "vision vs imu",
+   "n": 100,
+   "first": 83,
+   "second": 8,
+   "only_first": 76,
+   "only_second": 1,
+   "p": 1.0323214044661785e-21,
+   "p_holm": 6.193928426797071e-21
+  },
+  {
+   "name": "fused vs stereo",
+   "n": 100,
+   "first": 83,
+   "second": 23,
+   "only_first": 61,
+   "only_second": 1,
+   "p": 2.7321894746634712e-17,
+   "p_holm": 1.3660947373317356e-16
+  },
+  {
+   "name": "fused vs mono",
+   "n": 100,
+   "first": 83,
+   "second": 77,
+   "only_first": 10,
+   "only_second": 4,
+   "p": 0.1795654296875,
+   "p_holm": 0.359130859375
+  },
+  {
+   "name": "dce vs coordinates",
+   "n": 100,
+   "first": 70,
+   "second": 83,
+   "only_first": 6,
+   "only_second": 19,
+   "p": 0.01463329792022705,
+   "p_holm": 0.04389989376068115
+  },
+  {
+   "name": "ac vs coordinates",
+   "n": 100,
+   "first": 86,
+   "second": 83,
+   "only_first": 8,
+   "only_second": 5,
+   "p": 0.5810546875,
+   "p_holm": 0.5810546875
+  }
+ ],
+ "margins": {
+  "px4": [
+   229,
+   133,
+   1200
+  ],
+  "imu": [
+   54,
+   26,
+   1200
+  ],
+  "vision": [
+   727,
+   449,
+   1200
+  ],
+  "radar": [
+   833,
+   513,
+   1200
+  ],
+  "stereo": [
+   167,
+   52,
+   1200
+  ],
+  "mono": [
+   563,
+   375,
+   1200
+  ],
+  "fused": [
+   587,
+   389,
+   1200
+  ],
+  "plane": [
+   526,
+   305,
+   1200
+  ],
+  "coordinates": [
+   648,
+   429,
+   1600
+  ],
+  "dce": [
+   528,
+   245,
+   1600
+  ],
+  "action_contrast": [
+   667,
+   447,
+   1600
+  ]
+ },
+ "mission": {
+  "keyword": {
+   "n": 100,
+   "air": 40,
+   "cross": 13,
+   "ended": {
+    "target not found": 46,
+    "complete": 26,
+    "no water entry": 20,
+    "handover: above the ceiling": 3,
+    "water contact": 5
+   }
+  },
+  "goal@qwen3:1.7b": {
+   "n": 100,
+   "air": 67,
+   "cross": 46,
+   "ended": {
+    "water contact": 24,
+    "complete": 63,
+    "no water entry": 11,
+    "handover: above the ceiling": 2
+   }
+  },
+  "full@qwen3:1.7b": {
+   "n": 100,
+   "air": 66,
+   "cross": 55,
+   "ended": {
+    "complete": 78,
+    "water contact": 3,
+    "target not found": 16,
+    "handover: above the ceiling": 3
+   }
+  },
+  "goal@qwen3:4b": {
+   "n": 100,
+   "air": 87,
+   "cross": 73,
+   "ended": {
+    "complete": 97,
+    "handover: above the ceiling": 2,
+    "water contact": 1
+   }
+  },
+  "full@qwen3:4b": {
+   "n": 100,
+   "air": 87,
+   "cross": 67,
+   "ended": {
+    "complete": 93,
+    "handover: above the ceiling": 2,
+    "no water entry": 3,
+    "water contact": 2
+   }
+  },
+  "menu": {
+   "n": 100,
+   "air": 83,
+   "cross": 58
+  }
+ },
+ "water_px4": {
+  "n": 100,
+  "air": 83,
+  "cross": 20,
+  "reacquired": 90
+ },
+ "water_model": {
+  "n": 100,
+  "air": 83,
+  "cross": 58,
+  "reacquired": 89
+ },
+ "guard": {
+  "glitch guard=True": {
+   "n": 100,
+   "in_air": 98,
+   "air": 80,
+   "v_before": 0.650859521739086,
+   "v_after": 0.724731828876646,
+   "v_after_max": 1.233264783696738,
+   "stopped": 0,
+   "delay": null,
+   "ended": {
+    "complete": 98
+   }
+  },
+  "glitch guard=False": {
+   "n": 100,
+   "in_air": 98,
+   "air": 90,
+   "v_before": 0.6236173089363204,
+   "v_after": 0.7937749991986145,
+   "v_after_max": 1.2738682293942851,
+   "stopped": 0,
+   "delay": null,
+   "ended": {
+    "complete": 98
+   }
+  },
+  "no glitch guard=False": {
+   "n": 100,
+   "air": 89,
+   "cross": 66,
+   "over4": 3
+  },
+  "no glitch guard=True": {
+   "n": 100,
+   "air": 83,
+   "cross": 58,
+   "over4": 1,
+   "stopped": 1
+  }
+ },
+ "strict": {
+  "strict": {
+   "n": 100,
+   "air": 84,
+   "cross": 59,
+   "over4": 0,
+   "height_error": 0.33521902577993085,
+   "max_height": 3.985646703812239
+  },
+  "base": {
+   "n": 100,
+   "air": 83,
+   "cross": 58,
+   "over4": 1,
+   "height_error": 0.35375809673859343,
+   "max_height": 5.75833989020624
+  },
+  "mcnemar": [
+   11,
+   10,
+   1.0
+  ]
+ }
+}

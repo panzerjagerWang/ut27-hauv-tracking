@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying UT27 Student Poster Competition abstract when using these control policies."
+message: "Please cite the UT27 Student Poster Competition paper when using this code or these results."
 type: software
-title: "Component Selection for HAUV Aerial–Underwater Target Tracking with Deep Reinforcement Learning"
+title: "Which Perception and State Representation Components Matter for HAUV Target Tracking?"
 authors:
   - family-names: Wang
     given-names: Jiaqing
@@ -12,8 +12,8 @@ authors:
   - family-names: Zeng
     given-names: Zheng
     affiliation: "School of Oceanography, Shanghai Jiao Tong University"
-version: 1.0.0
-date-released: 2026-09-28
+version: 2.0.0
+date-released: 2026-12-27
 license: BSD-3-Clause
 repository-code: "https://github.com/panzerjagerWang/ut27-hauv-tracking"
 url: "https://panzerjagerWang.github.io/ut27-hauv-tracking/"
