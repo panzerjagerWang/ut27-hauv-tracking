@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Which perception and state representation components matter for HAUV target tracking? 48 combinations of height source, ranging method and guidance law on the PX4 controllers, 4,800 simulated flights in NezhaSim2. UT27 Student Poster Competition.">
+  <meta name="theme-color" content="#0a1f2c">
+  <meta property="og:title" content="Which Perception and State Representation Components Matter for HAUV Target Tracking?">
+  <meta property="og:image" content="https://panzerjagerwang.github.io/ut27-hauv-tracking/assets/hero.jpg">
+  <link rel="canonical" href="https://panzerjagerwang.github.io/ut27-hauv-tracking/">
+  <title>HAUV Tracking · UT27 Student Poster Competition</title>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#abstract">Skip to content</a>
+  <header class="nav" id="top">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>HAUV Tracking</a>
+    <nav aria-label="Sections">
+      <a href="#video">Video</a><a href="#mission">Mission</a><a href="#components">Components</a><a href="#results">Results</a><a href="#language">Language</a><a href="#lake">Lake</a><a href="#verdicts">Verdicts</a><a href="#code">Code</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark theme"><span aria-hidden="true"></span></button>
+  </header>
+
+  <section class="hero" style="background-image:url(assets/hero.jpg)">
+    <video class="hero-bg" muted loop playsinline preload="none" poster="assets/hero.jpg" data-autoplay aria-hidden="true"><source src="clips/hero.mp4" type="video/mp4"></video>
+    <div class="hero-shade"></div>
+    <div class="hero-inner wrap">
+      <p class="pill"><span></span>UT27 · Student Poster Competition · Tokyo, 2027</p>
+      <h1>Which Perception and State Representation Components Matter for <em>HAUV Target Tracking</em>?</h1>
+      <p class="hero-lead">A hybrid aerial-underwater vehicle takes off from the shore, tracks a red submarine in air and follows it below the surface. We cross four height sources, four ranging methods and three guidance laws on the controllers built into PX4, and report the combinations that fail together with those that work.</p>
+      <p class="authors"><b>Jiaqing Wang</b><sup>*</sup><span>·</span>Ruixuan Hu<span>·</span>Zheng Zeng</p>
+      <p class="affil">School of Oceanography, Shanghai Jiao Tong University, Shanghai, China &nbsp;·&nbsp; <sup>*</sup>Corresponding author</p>
+      <div class="actions">
+        <a class="btn solid" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Video</a>
+        <a class="btn" href="#results">Results</a>
+        <a class="btn" href="https://github.com/panzerjagerWang/ut27-hauv-tracking">Code and flight results</a>
+        <a class="btn" href="#cite">BibTeX</a>
+      </div>
+    </div>
+    <span class="hero-tag">NezhaSim2 · replay of one logged flight</span>
+  </section>
+
+  <main>
+    <div class="wrap stats" aria-label="Study at a glance">{{stats}}</div>
+
+    <section class="section wrap" id="abstract">
+      <div class="two">
+        <div>
+          <p class="kicker">Abstract</p>
+          <h2>The known size of a target can supply both height and range.</h2>
+        </div>
+        <div><p class="abstract">{{abstract}}</p>
+          <p class="scope"><b>Scope.</b> All success counts come from simulation with nominal hydrodynamics. The lake data come from one manual flight. The full chain has not flown autonomously on the lake yet.</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="video">
+      <div class="head"><p class="kicker">Video</p><h2>The study in three minutes.</h2><p>All simulated scenes replay logged flights in NezhaSim2. The lake scene is a manual flight of the physical vehicle. The narration is synthetic speech.</p></div>
+      <div class="video-frame"><video controls playsinline preload="metadata" poster="assets/video_cover.jpg"><source src="videos/ut27_video.mp4" type="video/mp4"><a href="videos/ut27_video.mp4">Download the MP4.</a></video></div>
+    </section>
+
+    <section class="band" id="mission"><div class="section wrap">
+      <div class="head"><p class="kicker">01 · Mission</p><h2>From the shore into the water, in one flight.</h2><p>The vehicle follows the procedure of our lake trials. It stands on the shore, takes off by itself, flies toward the target, tracks it in air and follows it into the water.</p></div>
+      <ol class="story">{{story}}</ol>
+      <div class="split top">
+        {{fig1}}
+        <div class="stack">{{mission_t}}{{success_t}}</div>
+      </div>
+      <div class="split even top">{{vehicle_t}}{{source}}</div>
+    </div></section>
+
+    <section class="section wrap" id="components">
+      <div class="head"><p class="kicker">02 · Components under test</p><h2>Swap one part. Keep the rest.</h2><p>The detector, the target filter, the setpoint gate and the PX4 cascade stay the same in every flight. One component is taken from each column, which gives 48 combinations. No part of the control chain is learned.</p></div>
+      {{fig2}}
+      <div class="eqs">
+        <div class="eq"><h4>Stereo range error</h4>{{math_stereo}}<p>With the disparity noise <i>σ<sub>δ</sub></i>, the focal length <i>f</i> and the baseline <i>B</i>. At the standoff the depth <i>z</i> is 3.2 m and the error is 2.2 m.</p></div>
+        <div class="eq"><h4>Vision height</h4>{{math_height}}<p>Each detection of the floating target corrects the inertial height with the size range <i>z</i><sub>m</sub>, the draft <i>h</i><sub>t</sub> of 0.08 m and the climb Δ<i>h</i> since the image.</p></div>
+        <div class="eq"><h4>Confidence weight of DCE</h4>{{math_dce}}<p>With the detector confidence <i>q</i> and the age <i>τ</i> of the detection in seconds. It scales the velocity and the yaw rate.</p></div>
+      </div>
+      <div class="block">{{factors_t}}</div>
+      <div class="split even top">{{scen_t}}{{proto_t}}</div>
+    </section>
+
+    <section class="band" id="results"><div class="section wrap">
+      <div class="head"><p class="kicker">03 · Main study</p><h2>Height and range decide. The law matters less.</h2><p>With the base combination of vision height, fused ranging and the coordinates law the vehicle tracked the target in air in <b>{{n_air}} of 100</b> flights and completed the full mission in <b>{{n_full}}</b>.</p></div>
+      {{heat}}
+      <div class="charts three">{{margin_chart}}</div>
+      {{nest_legend}}
+      <p class="note">Share of all flights that contain each level. The pale bar counts the flights that tracked the target in air, and the dark bar the full missions.</p>
+
+      <h3>Why the flights ended</h3>
+      <div class="charts two">
+        <div class="chart-card"><h4>By height source</h4><p class="chart-sub">Fused ranging, coordinates law, 100 flights per row</p>{{outcome_h}}</div>
+        <div class="chart-card"><h4>By ranging method</h4><p class="chart-sub">Vision height, coordinates law, 100 flights per row</p>{{outcome_r}}</div>
+      </div>
+      <p class="note">With the PX4 height {{px4_over}} flights rose above the 4 m ceiling and another {{px4_water}} touched the water during the aerial phase. With stereo ranging most flights left the 1 m band around the standoff.</p>
+
+      <h3>The same seed, one component changed</h3>
+      <div class="clips two">{{clip_height}}{{clip_range}}</div>
+      {{clip_grids}}
+
+      <h3>Paired comparisons</h3>
+      {{tests}}
+
+      <h3>Two scenarios</h3>
+      <div class="figs two">{{fig3}}{{fig4}}</div>
+      <div class="clips two">{{clip_chase}}{{clip_turning}}</div>
+      {{clip_under}}
+    </div></section>
+
+    <section class="section wrap" id="language">
+      <div class="head"><p class="kicker">04 · Mission layer and safety</p><h2>The model names the goal. Rules decide the action.</h2><p>The mission layer picks one behavior from a closed list. It never outputs a setpoint, and it can neither arm the vehicle nor change the flight mode. The size of the model decided the flights, not its interface. The interfaces differed when something was wrong.</p></div>
+      <div class="split lean top">{{mission_chart}}{{mission_table}}</div>
+      <p class="note">The direct answer of the larger model missed {{miss}} of the {{safety}} text cases that call for landing or handover. It kept tracking or dived at a low battery in most of them.</p>
+      <h3>Setpoint gate and false detections</h3>
+      <div class="stack">{{gate}}{{strict}}</div>
+      <p class="note">The gate had a cost and no measured benefit in simulation, because PX4 rejected the injected velocity error in its own estimator. We keep it on the vehicle because it enforces the ceiling and the fence.</p>
+      <h3>Velocity sources</h3>
+      {{vel}}
+    </section>
+
+    <section class="band" id="lake"><div class="section wrap">
+      <div class="head"><p class="kicker">05 · Lake recording</p><h2>On the lake the filter did not beat PX4.</h2><p>We replayed the unchanged height filter on a manual flight of the vehicle over the lake with the same target. Vision removed most of the inertial drift, but its error at the touchdown was larger than that of the PX4 height in this flight.</p></div>
+      {{clip_lake}}
+      <div class="split top">{{fig5}}<div class="stack">{{lake}}<p class="note">The detections left gaps of up to 5.6 s, and the next detection then moved the height by up to 2.3 m. The PX4 height changed by 4.6 m in the 35 s on the shore before the takeoff, so its error depends on the moment of the launch.</p></div></div>
+    </div></section>
+
+    <section class="section wrap" id="verdicts">
+      <div class="head"><p class="kicker">06 · Tested techniques</p><h2>What worked and what did not.</h2><p>We list the failures so that others can skip them.</p></div>
+      {{verdicts}}
+      <div class="limits">
+        <h3>Limitations</h3>
+        <ul>
+          <li>The results hold for one vehicle model with nominal hydrodynamics and for a target of known size.</li>
+          <li>The launch height is exact in simulation and must be measured on the vehicle.</li>
+          <li>The accelerometer bias of the height filter was tuned on the lake flight that also tests it, and one recording cannot rank the height sources.</li>
+          <li>Vision height needs the target in view, so it degrades to inertial integration after a loss.</li>
+          <li>Repeated flights with the same seed can differ. In 100 repeated flights of the base combination 11 changed their aerial outcome while the total moved from {{n_air}} to {{rep_to}}.</li>
+          <li>The simulated water is clear enough to detect the target, unlike the lake during our recording.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="code"><div class="section wrap">
+      <div class="head"><p class="kicker">07 · Code and flight results</p><h2>One result line per flight.</h2><p>The repository holds the tracking code with its tests and the result of every flight. The simulator NezhaSim2, its PX4 interface and the simulated trial loop are not part of it.</p></div>
+      <div class="split even top">
+        {{repo_t}}
+        <div class="stack">
+          <pre class="code"><code>git clone https://github.com/panzerjagerWang/ut27-hauv-tracking
+cd ut27-hauv-tracking
+pip install numpy scipy pytest
+python -m pytest code/tests      # mission logic
+python code/analyze.py           # tables and paired tests</code></pre>
+          <p class="scope"><b>No flight clearance.</b> Do not run the code on a vehicle without a safety pilot and an independent motor stop.</p>
+          <a class="btn solid dark" href="https://github.com/panzerjagerWang/ut27-hauv-tracking">Open the repository ↗</a>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="section wrap" id="cite">
+      <div class="head"><p class="kicker">Citation</p><h2>BibTeX</h2></div>
+      <div class="bib"><button type="button" class="copy" data-copy="bibtex">Copy</button><pre id="bibtex"><code>{{bib}}</code></pre></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">
+    <div><strong>HAUV aerial-underwater tracking</strong><p>Jiaqing Wang · Ruixuan Hu · Zheng Zeng<br>School of Oceanography, Shanghai Jiao Tong University</p></div>
+    <div class="links"><a href="https://github.com/panzerjagerWang/ut27-hauv-tracking">GitHub repository ↗</a><a href="https://www.ut27.org/">Underwater Technology 2027 ↗</a><span>UT27 Student Poster Competition</span></div>
+  </div></footer>
+  <div class="tip" role="tooltip" hidden></div>
+  <script src="site.js" defer></script>
+</body>
+</html>

@@ -18,7 +18,10 @@ A hybrid aerial underwater vehicle (HAUV) takes off from the shore, finds a red 
 | `code/tests/` | Unit tests of the mission logic with a synthetic vehicle |
 | `code/analyze.py` | Tables and paired tests from the per-flight results |
 | `results/` | One JSON line per flight: main study, gate, mission, underwater velocity, strict height and the repeated set |
-| `docs/` | Project page |
+| `site_data.json` | Every number shown on the project page, computed from the per-flight results |
+| `verdicts.json` | Outcome of each tested technique as listed on the page |
+| `build_site.py`, `page.html` | Write `docs/index.html` from the two files above |
+| `docs/` | Project page with figures, short clips of logged flights and the video |
 
 The simulator NezhaSim2, its PX4 interface and the simulated trial loop are not part of this repository.
 
