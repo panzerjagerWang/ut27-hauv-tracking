@@ -1,0 +1,15 @@
+[detector] detector.pt on cpu, max range 6.0 m, size ranging fused (target scale 1.0)
+[detector] eye 928x800 rectified to 768x492, calibrated air False, water False
+[detector] 1 frames, last 3015 ms, 0 stereo detections
+[detector] camera orientation from 8 frames (sky votes +8): upright
+[detector] 50 frames, last 670 ms, 0 stereo detections
+[detector] 100 frames, last 716 ms, 0 stereo detections
+[detector] 150 frames, last 678 ms, 0 stereo detections
+[detector] 200 frames, last 686 ms, 0 stereo detections
+[detector] 250 frames, last 671 ms, 0 stereo detections
+[detector] 300 frames, last 713 ms, 0 stereo detections
+[detector] 350 frames, last 694 ms, 0 stereo detections
+[detector] 400 frames, last 708 ms, 0 stereo detections
+[detector] 450 frames, last 682 ms, 0 stereo detections
+[detector] 500 frames, last 691 ms, 0 stereo detections
+[detector] 550 frames, last 707 ms, 0 stereo detections

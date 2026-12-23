@@ -1,0 +1,2 @@
+{"_note": "Start pose on the shore; only used by vehicle_bridge.py for logging and for the depth and battery datagrams. It refuses to start when PX4 reports the vehicle in the air.",
+ "geometry": {"half_length": 7.5, "home": [0.0, 6.0, 0.0], "assets": {}}, "rules": {}, "frame": "start"}

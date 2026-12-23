@@ -1,0 +1,41 @@
+{
+ "send": false,
+ "steps": 1824,
+ "overruns": 0,
+ "events": [
+  {
+   "t": 14064.23,
+   "phase": "RELEASED",
+   "note": "stopped before the flight",
+   "height": 0.6
+  }
+ ],
+ "offboard_requests": 0,
+ "withheld": 1813,
+ "messages": {
+  "SERVO_OUTPUT_RAW": 17691,
+  "ATTITUDE": 18413,
+  "HIGHRES_IMU": 18435,
+  "RC_CHANNELS": 3556,
+  "LOCAL_POSITION_NED": 9208,
+  "ATTITUDE_QUATERNION": 9207,
+  "ODOMETRY": 5525,
+  "GPS_RAW_INT": 1842,
+  "ESTIMATOR_STATUS": 1841,
+  "TIMESYNC": 1841,
+  "ALTITUDE": 1841,
+  "ATTITUDE_TARGET": 1841,
+  "EXTENDED_SYS_STATE": 921,
+  "SYS_STATUS": 921,
+  "VFR_HUD": 1841,
+  "BATTERY_STATUS": 368,
+  "HEARTBEAT": 185,
+  "COMMAND_ACK": 5,
+  "MISSION_CURRENT": 183,
+  "PING": 184,
+  "OPEN_DRONE_ID_LOCATION": 184,
+  "SCALED_PRESSURE": 184,
+  "VIBRATION": 92
+ },
+ "px4_texts": []
+}

@@ -1,0 +1,1 @@
+{"source": "ina3221 i2c-1 0x40, nominal 5 mOhm shunts", "seconds": 191.62, "joules": {"VDD_IN": 1574.3, "VDD_CPU_GPU_CV": 612.6, "VDD_SOC": 320.5}}

@@ -1,0 +1,6 @@
+{
+ "_note": "Mission of UT27 on the vehicle. launch_height_m is the height of the vehicle centre over the water at the start point: measure it with a tape on the day. Limits follow the user's field rules: 4 m ceiling, 25 m fence, descent from 14 s and motor stop at 20 s in air.",
+ "law": "coordinates", "ranging": "mono", "height": "vision",
+ "launch_height_m": 0.6, "takeoff_m": 2.2, "cruise_m": 2.5, "arm_delay_s": 3.0, "auto_offboard": true, "water_s": 15.0, "goal": "DIVE", "dive_after_s": 6.0,
+ "limits": {"ceiling_m": 4.0, "fence_m": 25.0, "fence_slow_m": 20.0, "min_distance_m": 1.2, "air_land_s": 14.0, "air_end_s": 20.0}
+}

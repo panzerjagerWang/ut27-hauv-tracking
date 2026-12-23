@@ -1,0 +1,31 @@
+[detector] detector.pt on cuda, max range 6.0 m, size ranging fused (target scale 1.0)
+[detector] eye 928x800 rectified to 768x492, calibrated air False, water False
+[detector] 1 frames, last 2815 ms, 0 stereo detections
+[detector] camera orientation from 8 frames (sky votes +8): upright
+[detector] 50 frames, last 87 ms, 0 stereo detections
+[detector] 100 frames, last 75 ms, 0 stereo detections
+[detector] 150 frames, last 75 ms, 0 stereo detections
+[detector] 200 frames, last 74 ms, 0 stereo detections
+[detector] 250 frames, last 75 ms, 0 stereo detections
+[detector] 300 frames, last 83 ms, 0 stereo detections
+[detector] 350 frames, last 83 ms, 0 stereo detections
+[detector] 400 frames, last 83 ms, 0 stereo detections
+[detector] 450 frames, last 74 ms, 0 stereo detections
+[detector] 500 frames, last 73 ms, 0 stereo detections
+[detector] 550 frames, last 87 ms, 0 stereo detections
+[detector] 600 frames, last 82 ms, 0 stereo detections
+[detector] 650 frames, last 80 ms, 0 stereo detections
+[detector] 700 frames, last 86 ms, 0 stereo detections
+[detector] 750 frames, last 79 ms, 0 stereo detections
+[detector] 800 frames, last 74 ms, 0 stereo detections
+[detector] 850 frames, last 90 ms, 0 stereo detections
+[detector] 900 frames, last 84 ms, 0 stereo detections
+[detector] 950 frames, last 74 ms, 0 stereo detections
+[detector] 1000 frames, last 83 ms, 0 stereo detections
+[detector] 1050 frames, last 76 ms, 0 stereo detections
+[detector] 1100 frames, last 74 ms, 0 stereo detections
+[detector] 1150 frames, last 80 ms, 0 stereo detections
+[detector] 1200 frames, last 75 ms, 0 stereo detections
+[detector] 1250 frames, last 89 ms, 0 stereo detections
+[detector] 1300 frames, last 75 ms, 0 stereo detections
+[detector] 1350 frames, last 82 ms, 0 stereo detections

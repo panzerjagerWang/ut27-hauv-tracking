@@ -22,8 +22,10 @@ A hybrid aerial underwater vehicle (HAUV) takes off from the shore, finds a red 
 | `verdicts.json` | Outcome of each tested technique as listed on the page |
 | `build_site.py`, `page.html` | Write `docs/index.html` from the two files above |
 | `docs/` | Project page with figures, short clips of logged flights and the video |
+| `deploy/` | The part of the onboard package that belongs to this study: onboard loop, start and stop scripts for the Jetson and the laptop, mission settings |
+| `field/` | Data from the physical vehicle: one manual lake flight with telemetry, sensor logs and stereo images, and two bench runs of the onboard package |
 
-The simulator NezhaSim2, its PX4 interface and the simulated trial loop are not part of this repository.
+The simulator NezhaSim2, its PX4 interface and the simulated trial loop are not part of this repository. The vehicle bridge, the stereo detector and its weights are not part of it either.
 
 ## Run
 
@@ -31,6 +33,8 @@ The simulator NezhaSim2, its PX4 interface and the simulated trial loop are not 
 pip install numpy scipy pytest
 python -m pytest code/tests
 python code/analyze.py
+python field/lake_20261122/lake_height.py
+python field/bench_20261223/bench_timing.py
 ```
 
 ## Scope
@@ -41,4 +45,4 @@ python code/analyze.py
 
 ## License
 
-Code: BSD-3-Clause, see [LICENSE](LICENSE). Text, figures and video: all rights reserved by the authors.
+Code: BSD-3-Clause, see [LICENSE](LICENSE). Text, figures, video and the data in `field/`: all rights reserved by the authors.
