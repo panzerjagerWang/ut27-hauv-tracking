@@ -235,11 +235,14 @@ lake = table([('Height source', 0), ('Error at the touchdown', 1), ('Highest rea
 
 verdicts = table([('Technique', 0), ('Evidence', 0), ('Outcome', 0)], [(E(a), E(e), chip(o)) for a, e, o in json.loads((W/'verdicts.json').read_text())], cls='verdicts')
 
-SRC = [('Camera depression', '50°', 'Measured, lake'), ('Detector period and delay', '0.4 s, 0.4 s', 'Measured, Jetson'), ('Satellite height drift', '8.7 m in 300 s', 'Fitted, lake'),
+SRC = [('Camera depression', '50°', 'Measured, lake'), ('Detector period and delay', '0.4 s, 0.4 s', 'Measured, detector alone'), ('Satellite height drift', '8.7 m in 300 s', 'Fitted, lake'),
        ('IMU vibration at 144 Hz', 'per axis', 'Fitted, lake'), ('Inertial height drift', '0.7 m after 5 s', 'Measured, lake'), ('Disparity noise', '1.64 pixels', 'Fitted, rendered images'),
        ('Size range noise', '17%', 'Fitted, rendered images'), ('Detection rate and false alarms', 'per medium', 'Fitted, rendered images'), ('Hydrodynamics and inertia', '', 'Nominal, from CAD'),
        ('Target speed', '0.3 to 0.5 m/s', 'Nominal')]
-source = table([('Quantity', 0), ('Value', 0), ('Origin', 0)], [(a, b, origin(c)) for a, b, c in SRC], 'Where each simulated quantity comes from.', cls='tight')
+source = table([('Quantity', 0), ('Value', 0), ('Origin', 0)], [(a, b, origin(c)) for a, b, c in SRC], 'Where each simulated quantity comes from.', cls='tight',
+               foot='The detector period and delay were measured on the central processor of the Jetson with the detector running alone. '
+                    'On the vehicle the detector runs on the graphics processor beside all onboard programs. '
+                    'A bench run gave a period of 0.14 s and a delay of 0.13 s.')
 proto_t = table([('Item', 0), ('Setting', 0)],
                 [('Flights', f'{D["flights"]:,}, from 48 combinations on 100 seeds'), ('Simulator', 'NezhaSim2 with the PX4 1.17 firmware in lockstep with the vehicle model'),
                  ('Detections', 'Drawn from a statistical model of the detector on rendered image pairs, with misses and false alarms'),
