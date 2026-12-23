@@ -5,6 +5,7 @@ text report. The call runs in its own thread; the control loop never waits for i
 answer outside the list or a server error gives HOLD. Setpoints, arming and flight modes are out of its reach.
 """
 import json
+import os
 import threading
 import time
 import urllib.request
@@ -74,18 +75,33 @@ def rules(goal, target_visible, battery_pct, estimate_ok, in_water=False):
     return goal
 
 
+def qwen3_prompt(system, text):
+    """The prompt Ollama 0.40 renders for qwen3:4b from a system and a user message (compared token by token, 2026-12-23)."""
+    return f'<|im_start|>system\n{system}\n\n<|im_end|>\n<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n<think>\n'
+
+
 class LanguageModel:
-    def __init__(self, endpoint='http://127.0.0.1:11434', model='qwen3:1.7b', timeout_s=3., goal_only=False):
+    """runtime 'ollama' (/api/chat) or 'llama' (/completion of a llama.cpp server that holds the same model file)."""
+
+    def __init__(self, endpoint='http://127.0.0.1:11434', model='qwen3:1.7b', timeout_s=3., goal_only=False, runtime=None):
         self.endpoint, self.model, self.timeout_s, self.goal_only = endpoint.rstrip('/'), model, timeout_s, goal_only
+        self.runtime = runtime or os.environ.get('UT27_LLM_RUNTIME') or 'ollama'
+        if self.runtime not in ('ollama', 'llama'): raise ValueError(f'unknown language-model runtime {self.runtime}')
 
     def __call__(self, text):
-        body = {'model': self.model, 'stream': False, 'think': False, 'format': GOAL_SCHEMA if self.goal_only else SCHEMA, 'keep_alive': '10m',
-                'options': {'temperature': 0, 'seed': 0, 'num_predict': 24},
-                'messages': [{'role': 'system', 'content': GOAL_SYSTEM if self.goal_only else SYSTEM}, {'role': 'user', 'content': text}]}
-        request = urllib.request.Request(self.endpoint+'/api/chat', json.dumps(body).encode(),
-                                         {'Content-Type': 'application/json'})
+        system, schema = (GOAL_SYSTEM, GOAL_SCHEMA) if self.goal_only else (SYSTEM, SCHEMA)
+        if self.runtime == 'llama':
+            path, key = '/completion', lambda reply: reply['content']
+            body = {'prompt': qwen3_prompt(system, text), 'n_predict': 24, 'temperature': 0, 'seed': 0, 'repeat_penalty': 1.,
+                    'json_schema': schema, 'cache_prompt': True, 'stream': False, 'stop': ['<|im_start|>', '<|im_end|>']}
+        else:
+            path, key = '/api/chat', lambda reply: reply['message']['content']
+            body = {'model': self.model, 'stream': False, 'think': False, 'format': schema, 'keep_alive': '10m',
+                    'options': {'temperature': 0, 'seed': 0, 'num_predict': 24},
+                    'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': text}]}
+        request = urllib.request.Request(self.endpoint+path, json.dumps(body).encode(), {'Content-Type': 'application/json'})
         with urllib.request.urlopen(request, timeout=self.timeout_s) as answer:
-            return json.loads(answer.read())['message']['content']
+            return key(json.loads(answer.read()))
 
 
 class AsyncSupervisor:
