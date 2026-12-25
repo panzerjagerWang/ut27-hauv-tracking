@@ -1398,7 +1398,21 @@
   "px4_at_splash": 0.374,
   "px4_max": 3.45,
   "vision_at_splash": 0.607,
-  "vision_max": 4.21
+  "vision_max": 4.21,
+  "wet": {
+   "imu": [
+    1.55,
+    1.75
+   ],
+   "px4": [
+    0.3,
+    0.49
+   ],
+   "vision": [
+    0.6,
+    0.72
+   ]
+  }
  },
  "logged": {
   "imu": [
@@ -1544,6 +1558,50 @@
    "air": 83,
    "cross": 58,
    "n": 100
+  }
+ },
+ "nav": {
+  "gnss|0.10": {
+   "air": 91,
+   "cross": 74,
+   "over4": 0,
+   "water": 0
+  },
+  "gnss|0.25": {
+   "air": 77,
+   "cross": 54,
+   "over4": 9,
+   "water": 1
+  },
+  "gnss|0.50": {
+   "air": 51,
+   "cross": 37,
+   "over4": 31,
+   "water": 10
+  },
+  "gnss|1.00": {
+   "air": 28,
+   "cross": 20,
+   "over4": 40,
+   "water": 29
+  },
+  "imu|0.1": {
+   "air": 41,
+   "cross": 32,
+   "over4": 33,
+   "water": 20
+  },
+  "imu|0.3": {
+   "air": 22,
+   "cross": 17,
+   "over4": 39,
+   "water": 36
+  },
+  "imu|1.0": {
+   "air": 8,
+   "cross": 6,
+   "over4": 45,
+   "water": 46
   }
  },
  "repeated": 2,

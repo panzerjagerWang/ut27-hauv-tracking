@@ -40,6 +40,10 @@ def collect():
                     ms=round(statistics.median(x['ms'] for x in v)), px4_air_speed=0.10, vision_air_height=0.54)   # the last two as stated in the paper
     k = json.loads((U/'code/runs/lake_height.json').read_text())
     d['lake'] = {a: k[a] for a in ('detections', 'px4_at_splash', 'imu_at_splash', 'vision_at_splash', 'px4_max', 'imu_max', 'vision_max')}
+    wet = [i for i, t in enumerate(k['t']) if t >= 28.6-1e-6]           # the vehicle lies on the water from 28.6 s (shore video) to the end of the record
+    d['lake']['wet'] = {s: [round(min(k[s][i] for i in wet), 2), round(max(k[s][i] for i in wet), 2)] for s in ('px4', 'imu', 'vision')}
+    sens = json.loads((U/'paper/stages/sens.json').read_text())
+    d['nav'] = {key: {a: sens[key][a] for a in ('air', 'cross', 'over4', 'water')} for key in sens if key.startswith(('gnss|', 'imu|'))}
     logged = {}
     for line in open(U/'code/runs/ablation/log.jsonl'):
         x = json.loads(line); g = logged.setdefault(x['log'], [0, 0, 0]); g[0] += bool(x['success_air']); g[1] += bool(x['success_cross']); g[2] += 1
@@ -213,7 +217,7 @@ gate = table([('Condition', 0), ('Setpoint gate', 0), ('Air', 1), ('Full', 1), (
               ('Velocity error of 11 m/s for 0.5 s', 'On', G['glitch guard=True']['air'], '—', '—'),
               ('Velocity error of 11 m/s for 0.5 s', 'Off', G['glitch guard=False']['air'], '—', '—')],
              'Setpoint gate on the base combination, 100 flights per row.',
-             foot=f'Over the 200 flights with and without the error the vehicle tracked in air in {G["no glitch guard=True"]["air"]+G["glitch guard=True"]["air"]} with the gate against {G["no glitch guard=False"]["air"]+G["glitch guard=False"]["air"]} without it.')
+             foot=f'With the injected error the vehicle tracked in air in {G["glitch guard=True"]["air"]} flights with the gate against {G["glitch guard=False"]["air"]} without it. The rows without the error come from two batches, and their difference lies within the variation between runs.')
 strict = table([('Height filter', 0), ('Air', 1), ('Full', 1), ('Flights above 4 m', 1), ('Highest flight', 1), ('Median height error', 1)],
                [('Every detection corrects the height', S['base']['air'], S['base']['cross'], S['base']['over4'], f'{f(S["base"]["max_height"])} m', f'{f(S["base"]["height_error"])} m'),
                 ('Only detections accepted by the target filter', S['strict']['air'], S['strict']['cross'], S['strict']['over4'], f'{f(S["strict"]["max_height"])} m', f'{f(S["strict"]["height_error"])} m')],
@@ -229,9 +233,16 @@ vel = table([('Velocity source', 0), ('Phase', 0), ('Measure', 0), ('Value', 1)]
             f'Velocity sources. OpenVINS ran offline on rendered images and inertial data of {V["n"]} flights, at a median of {V["ms"]} ms per frame.')
 
 L = D['lake']
-lake = table([('Height source', 0), ('Error at the touchdown', 1), ('Highest reading', 1)],
-             [('PX4, satellite', f'{f(L["px4_at_splash"])} m', f'{f(L["px4_max"], 1)} m'), ('Vision', f'{f(L["vision_at_splash"])} m', f'{f(L["vision_max"], 1)} m'), ('Inertial', f'{f(L["imu_at_splash"])} m', f'{f(L["imu_max"], 1)} m')],
-             f'Replay of the unchanged height filter on one manual flight over the lake with {L["detections"]} detections. The true height is zero at the touchdown.')
+wet = lambda s: f'{f(L["wet"][s][0])} to {f(L["wet"][s][1])} m'
+lake = table([('Height source', 0), ('Reading on the water', 1), ('Highest reading', 1)],
+             [('PX4, satellite', wet('px4'), f'{f(L["px4_max"], 1)} m'), ('Vision', wet('vision'), f'{f(L["vision_max"], 1)} m'), ('Inertial', wet('imu'), f'{f(L["imu_max"], 1)} m')],
+             f'Replay of the unchanged height filter on one manual flight over the lake with {L["detections"]} detections. The true height is zero while the vehicle lies on the water, from 28.6 s to the end of the record at 30.2 s.')
+NV = D['nav']
+nav = table([('Height source', 0), ('Error, share of the model', 1), ('Air', 1), ('Full', 1), ('Flights above 4 m', 1)],
+            [('PX4, satellite wander', f'{round(float(x)*100)}%', NV[f'gnss|{x}']['air'], NV[f'gnss|{x}']['cross'], NV[f'gnss|{x}']['over4']) for x in ('1.00', '0.50', '0.25', '0.10')]
+            + [('Inertial, accelerometer bias', f'{round(float(x)*100)}%', NV[f'imu|{x}']['air'], NV[f'imu|{x}']['cross'], NV[f'imu|{x}']['over4']) for x in ('1.0', '0.3', '0.1')],
+            'Assumed navigation errors, 100 flights per row on the seeds of the main study.',
+            foot='On the lake the PX4 height showed the full wander in the 35 s before the takeoff and about a tenth of it during the flight.')
 
 verdicts = table([('Technique', 0), ('Evidence', 0), ('Outcome', 0)], [(E(a), E(e), chip(o)) for a, e, o in json.loads((W/'verdicts.json').read_text())], cls='verdicts')
 
@@ -278,7 +289,7 @@ repo_t = table([('Path', 0), ('Content', 0)],
 
 LG = D['logged']
 stats = [(f'{D["flights"]:,}', 'closed-loop flights', '48 combinations on 100 shared seeds'),
-         (f'{BASE["air"]}<small> vs {cell("px4", "fused", "coordinates")["air"]}</small>', 'vision height against PX4 height', 'flights of 100 that tracked the target in air'),
+         (f'{BASE["air"]}<small> vs {cell("px4", "fused", "coordinates")["air"]}</small>', 'vision height against PX4 height', f'flights of 100 in air; PX4 reaches {D["nav"]["gnss|0.10"]["air"]} at a tenth of the modeled satellite wander'),
          (f'{cell("vision", "stereo", "coordinates")["air"]}<small> → {BASE["air"]}</small>', 'stereo alone, then fused with size', 'the 25 mm baseline is too short at 3 m'),
          (f'{M["goal@qwen3:4b"]["air"]}<small> / {M["goal@qwen3:1.7b"]["air"]} / {M["keyword"]["air"]}</small>', 'Qwen3 4B, Qwen3 1.7B, keywords', 'flights tracked with an operator sentence'),
          (f'{BASE["air"]-BASE["cross"]}<small> of {BASE["air"]}</small>', 'lost at the water entry', 'tracked flights that did not finish under water'),
@@ -292,15 +303,7 @@ STORY = [('s1_takeoff', 'Takeoff', 'to 2.2 m', 'The start script selects offboar
          ('s5_under', 'Track under water', '15 s', 'The rotors stop. Four water thrusters follow the target.')]
 story = ''.join(f'<li><img src="assets/{f}.webp" alt="{E(n)} in the simulated flight" loading="lazy" width="960" height="540"><div><b><span>{i+1}</span>{n}</b><em>{t}</em><p>{d}</p></div></li>' for i, (f, n, t, d) in enumerate(STORY))
 
-ABSTRACT = ('A hybrid aerial-underwater vehicle can follow a target that submerges only if it knows its height over the water and its distance to the target. '
-            'However, a weak height source or range can hide the benefit of a good controller because tracking studies rarely cross these components. '
-            'Therefore, we compare four height sources, four ranging methods and three state representations on one mission from a shore takeoff to underwater tracking. '
-            'The built-in controllers of PX4 fly every combination, and a language model may only name the goal of the mission. '
-            f'We fly {D["flights"]:,} closed-loop simulations on shared seeds with navigation errors fitted to lake recordings. '
-            f'A height filter that uses the apparent size of the target tracked in air in {BASE["air"]} of 100 flights against {cell("px4", "fused", "coordinates")["air"]} for the satellite height of PX4. '
-            f'Stereo ranging with a baseline of 25 mm succeeded in {cell("vision", "stereo", "coordinates")["air"]} flights against {BASE["air"]} after fusion with the target size. '
-            'The state representation had a smaller effect. On one lake recording the filter did not beat the PX4 height. '
-            'These results show that the known size of a target can supply both height and range.')
+ABSTRACT = "A hybrid aerial-underwater vehicle can follow a submerging target only if it knows its height over the water and its distance to the target. However, tracking studies rarely cross these components, so a weak height source can hide the benefit of a good guidance law. Therefore, we compare four height sources, four ranging methods and three state representations on one mission from a shore takeoff to underwater tracking. The built-in PX4 controllers fly every combination, and a language model only names the mission goal. We fly 4,800 closed-loop simulations with detections from a noise model and navigation errors set from lake recordings. With a height filter on the apparent target size, the vehicle tracked in air in 83 of 100 flights against 29 with the PX4 height under a 4 m ceiling. Stereo ranging at the 25 mm baseline succeeded in 23 flights against 83 after fusion with the target size. The law with confidence weighting tracked in 70 flights against 83 and 86 for the other two. The tracking failed for a target at 1 m/s and lost 50 flights with a target size assumed 20% too small. At a tenth of its modeled error the PX4 height tracked in 91 flights. In an open-loop replay on a manual lake flight the chain detected the target in 84 of 151 frames, but its vision height did not beat the PX4 height. These simulation results show that a target of measured size can supply both height and range."
 
 MATH = dict(
     stereo='<math display="block"><msub><mi>σ</mi><mi mathvariant="normal">s</mi></msub><mo>=</mo><mfrac><msub><mi>σ</mi><mi>δ</mi></msub><mrow><mi>f</mi><mi>B</mi></mrow></mfrac><msup><mi>z</mi><mn>2</mn></msup></math>',
@@ -318,7 +321,7 @@ BIB = '''@inproceedings{wang2027hauvtracking,
 page = (W/'page.html').read_text()
 fill = dict(
     stats=stat_html, abstract=ABSTRACT, story=story, heat=heat, tests=tests, margin_chart=margin_chart, outcome_h=outcome_h, outcome_r=outcome_r,
-    mission_chart=mission_chart, mission_table=mission_table, gate=gate, strict=strict, vel=vel, lake=lake, verdicts=verdicts, source=source,
+    mission_chart=mission_chart, mission_table=mission_table, gate=gate, strict=strict, vel=vel, lake=lake, nav=nav, nav_px4=NV['gnss|0.10']['air'], nav_px4_full=NV['gnss|1.00']['air'], verdicts=verdicts, source=source,
     proto_t=proto_t, mission_t=mission_t, success_t=success_t, vehicle_t=vehicle_t, factors_t=factors_t, scen_t=scen_t, repo_t=repo_t, bib=E(BIB), nest_legend=NEST_LEGEND,
     n_air=BASE['air'], n_full=BASE['cross'], px4_over=cell('px4', 'fused', 'coordinates')['reasons']['above 4 m'], px4_water=cell('px4', 'fused', 'coordinates')['reasons']['water contact'],
     miss=T['LLM|qwen3:4b']['safety_missed'], safety=T['LLM|qwen3:4b']['safety'], rep_to=LG['vision'][0],
@@ -327,7 +330,7 @@ fill = dict(
     fig2=figure('assets/fig2.webp', 'Block diagram of sensing, the components under test and control', '<b>Fig. 2.</b> Components and their interfaces. The middle block holds the three tested factors. The simulated views come from one flight in NezhaSim2. The lake view comes from the onboard camera of the physical vehicle.', 'wide', 2200, 722),
     fig3=figure('assets/fig3.webp', 'Scenario A: flight, trajectories, distance error, velocity error and height', '<b>Fig. 3.</b> Scenario A with fused ranging and the coordinates law. (a) Simulated flight in NezhaSim2. (b) Averaged trajectories. (c) Distance error. (d) Velocity error. (e) True height. Lines in (c) to (e) are medians over 50 flights, bands are quartiles, and time starts with the first tracking command. The curves come from a repeated set of flights with the same seeds.', w=1380, h=1768),
     fig4=figure('assets/fig4.webp', 'Scenario B: flight, trajectories, distance error, velocity error and height', '<b>Fig. 4.</b> Scenario B with a turning target and a detection gap of 3 s. Panels and symbols follow Fig. 3.', w=1380, h=1768),
-    fig5=figure('assets/fig5.webp', 'Lake recording: vehicle and target, onboard image, height from three sources', '<b>Fig. 5.</b> Lake recording. (a) Vehicle and target during the manual flight. (b) Onboard image 3 s before the touchdown. (c) Height from three sources with the launch stage and the touchdown as references.', w=1380, h=1000),
+    fig5=figure('assets/fig5.webp', 'Lake recording: vehicle and target, onboard image, height from three sources', '<b>Fig. 5.</b> Lake recording. (a) Vehicle and target during the manual flight. (b) Onboard image before the vehicle reached the water. (c) Height from three sources with the shore wall and the water surface as references.', w=1380, h=1000),
     clip_height=clip('height', f'The same seed with two height sources. With the PX4 height the vehicle believes that it holds its height while the satellite height drifts.', ((2, 'Vision height'), (52, 'PX4 height'))),
     clip_range=clip('range', 'The same seed with two ranging methods. Stereo alone gives a range that jumps by metres at this distance.', ((2, 'Fused range'), (52, 'Stereo range'))),
     clip_grids=clip('grids', f'All 100 flights of four component sets, side views at three times real time. A cell turns green when the flight tracked the target in air and red when it failed. '
@@ -336,7 +339,7 @@ fill = dict(
     clip_chase=clip('chase', 'Scenario A from behind the vehicle. The target moves on a straight line.', ((2, 'Scenario A'),)),
     clip_turning=clip('turning', 'Scenario B from the shore. The target turns and all detections are lost for 3 s.', ((2, 'Scenario B'),)),
     clip_under=clip('under', 'Below the surface in scenario A and scenario B. The rotors stand still and the water thrusters follow the target.', ((2, 'Scenario A'), (52, 'Scenario B')), ratio='1280/360'),
-    clip_lake=clip('lake', 'Manual flight of the physical vehicle over the lake with the same target, and the onboard camera at the same time. After the touchdown the onboard image shows only turbid water.',
+    clip_lake=clip('lake', 'Manual flight of the physical vehicle over the lake with the same target, and the onboard camera at the same time. Once the vehicle is in the water the onboard image shows only turbid water.',
                    ((1.5, 'Third person'), (61, 'Onboard camera')), tag='Field · manual flight', ratio='1616/540'),
 )
 missing = sorted(set(re.findall(r'\{\{(\w+)\}\}', page)) - set(fill))

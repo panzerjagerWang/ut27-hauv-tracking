@@ -96,6 +96,10 @@
       </div>
       <p class="note">With the PX4 height {{px4_over}} flights rose above the 4 m ceiling and another {{px4_water}} touched the water during the aerial phase. With stereo ranging most flights left the 1 m band around the standoff.</p>
 
+      <h3>How much the height verdict depends on the assumed errors</h3>
+      {{nav}}
+      <p class="note">The PX4 height tracked in {{nav_px4_full}} flights under the modeled satellite wander and in {{nav_px4}} at a tenth of it, which is the level of the one lake flight. With a steady satellite height it did at least as well as the vision height. The inertial height stayed low at every level.</p>
+
       <h3>The same seed, one component changed</h3>
       <div class="clips two">{{clip_height}}{{clip_range}}</div>
       {{clip_grids}}
@@ -121,7 +125,7 @@
     </section>
 
     <section class="band" id="lake"><div class="section wrap">
-      <div class="head"><p class="kicker">05 · Lake recording</p><h2>On the lake the filter did not beat PX4.</h2><p>We replayed the unchanged height filter on a manual flight of the vehicle over the lake with the same target. Vision removed most of the inertial drift, but its error at the touchdown was larger than that of the PX4 height in this flight.</p></div>
+      <div class="head"><p class="kicker">05 · Lake recording</p><h2>On the lake the filter did not beat PX4.</h2><p>We replayed the unchanged height filter on a manual flight of the vehicle over the lake with the same target. Vision removed most of the inertial drift, but its reading on the water was larger than that of the PX4 height in this flight.</p></div>
       {{clip_lake}}
       <div class="split top">{{fig5}}<div class="stack">{{lake}}<p class="note">The detections left gaps of up to 5.6 s, and the next detection then moved the height by up to 2.3 m. The PX4 height changed by 4.6 m in the 35 s on the shore before the takeoff, so its error depends on the moment of the launch.</p></div></div>
     </div></section>

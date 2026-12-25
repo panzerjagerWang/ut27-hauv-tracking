@@ -6,12 +6,12 @@
  ],
  [
   "PX4 satellite height",
-  "29 in air, 38 flights above 4 m",
-  "Fails"
+  "29 in air, 91 at a tenth of the satellite wander",
+  "Depends on the satellite error"
  ],
  [
   "Inertial height",
-  "8 in air",
+  "8 in air, 41 at a tenth of the bias",
   "Fails"
  ],
  [
@@ -76,7 +76,7 @@
  ],
  [
   "Setpoint gate",
-  "163 against 179 of 200 without it",
+  "80 against 90 of 100 without it, with the injected error",
   "Costs successes, kept for safety"
  ],
  [
