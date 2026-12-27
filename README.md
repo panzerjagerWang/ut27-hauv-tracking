@@ -3,7 +3,7 @@
 **Which Perception and State Representation Components Matter for HAUV Target Tracking?**
 UT27 Student Poster Competition
 
-**Jiaqing Wang**<sup>1</sup> (corresponding author), Ruixuan Hu<sup>1</sup>, Hexiong Zhou<sup>1</sup>, Zheng Zeng<sup>1,2</sup>
+**Jiaqing Wang**<sup>1</sup> (corresponding author), Ruixuan Hu<sup>1</sup>, Zheng Zeng<sup>1,2</sup>
 
 <sup>1</sup> State Key Laboratory of Submarine Geoscience, Key Laboratory of Polar Ecosystem and Climate Change, Ministry of Education, Shanghai Key Laboratory of Polar Life and Environment Sciences, and School of Oceanography, Shanghai Jiao Tong University, Shanghai 200240, China
 <br><sup>2</sup> Observation and Research Station for Marine Risk and Hazard Management at Daya Bay, Ministry of Natural Resources, China
