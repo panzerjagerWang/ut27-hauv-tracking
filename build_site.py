@@ -312,7 +312,7 @@ MATH = dict(
 
 BIB = '''@inproceedings{wang2027hauvtracking,
   title     = {Which Perception and State Representation Components Matter for {HAUV} Target Tracking?},
-  author    = {Wang, Jiaqing and Hu, Ruixuan and Zeng, Zheng},
+  author    = {Wang, Jiaqing and Hu, Ruixuan and Zhou, Hexiong and Zeng, Zheng},
   booktitle = {Proc. Int. Symp. Underwater Technology (UT), Student Poster Competition},
   address   = {Tokyo, Japan},
   year      = {2027}
